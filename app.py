@@ -24,13 +24,12 @@ def cargar_base():
     return pd.read_csv(csv)
 
 modelo, metadata = cargar_modelo()
-st.write(list(metadata.keys()))
-st.json(metadata)
+
 df = cargar_base()
 
-mapa = {int(k): v for k, v in metadata['mapa_riesgo'].items()}
+mapa = {int(k): v for k, v in metadata['kmeans']['mapa_riesgo'].items()}
 
-st.caption(metadata['nombre_modelo'])
+st.caption(metadata['proyecto'])
 
 with st.form('datos'):
 
